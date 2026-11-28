@@ -76,7 +76,7 @@ jobs:
           kubectl apply -f k8s/service.yml
 
       - name: Wait for rollout
-        run: kubectl rollout status deployment/podinfo --namespace demo-fabian --timeout=180s
+        run: kubectl rollout status deployment/podinfo-fabian --namespace demo-fabian --timeout=180s
 
       - name: Show deployment status
         if: always()
