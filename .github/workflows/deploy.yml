@@ -81,4 +81,4 @@ jobs:
       - name: Show deployment status
         if: always()
         run: |
-          kubectl get deployment,pods,service -n demo
+          kubectl get deployment,pods,service -n demo-fabian
