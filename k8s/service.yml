@@ -1,14 +1,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: podinfo-aldo
-  namespace: demo-aldo
+  name: podinfo-fabian
+  namespace: demo-fabian
   labels:
-    app.kubernetes.io/name: podinfo-aldo
+    app.kubernetes.io/name: podinfo-fabian
 spec:
   type: LoadBalancer
   selector:
-    app.kubernetes.io/name: podinfo-aldo
+    app.kubernetes.io/name: podinfo-fabian
   ports:
     - name: http
       port: 80
