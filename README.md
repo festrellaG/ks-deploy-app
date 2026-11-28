@@ -10,7 +10,7 @@ La práctica demuestra Deployments, réplicas, probes, Service de tipo LoadBalan
 - Réplicas: 2 (ajustadas para la capacidad del nodo del laboratorio)
 - Estrategia: `RollingUpdate`, `maxSurge: 1`, `maxUnavailable: 0`
 - Exposición: Service `LoadBalancer`, puerto 80 hacia el puerto 9898 del contenedor
-- Namespace: `demo`
+- Namespace: `demo-fabian`
 - Pipeline: GitHub Actions en cada push a `main` que cambie `k8s/**` o el workflow; también puede iniciarse manualmente.
 
 ## Archivos
@@ -81,7 +81,7 @@ El pipeline valida los YAML, inicia sesión en Azure, obtiene el contexto de AKS
 ## 4. Obtener la IP pública
 
 ```bash
-kubectl get service podinfo -n demo --watch
+kubectl get service podinfo-fabian -n demo-fabian --watch
 ```
 
 Cuando `EXTERNAL-IP` deje de mostrar `<pending>`, abre `http://<EXTERNAL-IP>` en el navegador. El aprovisionamiento de la IP puede tardar algunos minutos y depende de la configuración de red, cuotas y permisos de Azure.
@@ -89,10 +89,10 @@ Cuando `EXTERNAL-IP` deje de mostrar `<pending>`, abre `http://<EXTERNAL-IP>` en
 ## 5. Observar las réplicas y el rollout
 
 ```bash
-kubectl get pods -n demo -w
-kubectl rollout status deployment/podinfo -n demo
-kubectl rollout history deployment/podinfo -n demo
-kubectl get deployment,service -n demo
+kubectl get pods -n demo-fabian -w
+kubectl rollout status deployment/podinfo-fabian -n demo-fabian
+kubectl rollout history deployment/podinfo-fabian -n demo-fabian
+kubectl get deployment,service -n demo-fabian
 ```
 
 ## 6. Demostrar RollingUpdate
@@ -101,8 +101,8 @@ kubectl get deployment,service -n demo
 2. Cambia `stefanprodan/podinfo:6.7.1` por otro tag publicado y válido de Podinfo, por ejemplo `6.8.0`.
 3. Confirma que el tag exista en [Docker Hub](https://hub.docker.com/r/stefanprodan/podinfo/tags) antes de hacer push.
 4. Haz commit y push a `main`.
-5. Observa el pipeline y, en otra terminal, ejecuta `kubectl get pods -n demo -w`.
-6. Comprueba el resultado con `kubectl rollout status deployment/podinfo -n demo`.
+5. Observa el pipeline y, en otra terminal, ejecuta `kubectl get pods -n demo-fabian -w`.
+6. Comprueba el resultado con `kubectl rollout status deployment/podinfo-fabian -n demo-fabian`.
 
 El Deployment usa `maxUnavailable: 0` y `maxSurge: 1`: Kubernetes intenta mantener las dos réplicas disponibles mientras crea una réplica adicional para sustituir gradualmente las anteriores. Esto reduce interrupciones, pero no garantiza disponibilidad absoluta ante todos los fallos.
 
@@ -111,7 +111,7 @@ El Deployment usa `maxUnavailable: 0` y `maxSurge: 1`: Kubernetes intenta manten
 Para borrar únicamente los recursos de esta práctica:
 
 ```bash
-kubectl delete namespace demo
+kubectl delete namespace demo-fabian
 ```
 
 Esto elimina la aplicación y el Service LoadBalancer creado para ella. No elimina el clúster AKS.
