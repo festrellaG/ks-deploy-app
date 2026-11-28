@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: podinfo-aldo
-  namespace: demo-aldo
+  name: podinfo-fabian
+  namespace: demo-fabian
   labels:
-    app.kubernetes.io/name: podinfo-aldo
+    app.kubernetes.io/name: podinfo-fabian
 spec:
   replicas: 2
   revisionHistoryLimit: 5
@@ -15,15 +15,15 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app.kubernetes.io/name: podinfo-aldo
+      app.kubernetes.io/name: podinfo-fabian
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: podinfo-aldo
+        app.kubernetes.io/name: podinfo-fabian
     spec:
       terminationGracePeriodSeconds: 10
       containers:
-        - name: podinfo-aldo
+        - name: podinfo-fabian
           image: stefanprodan/podinfo:6.7.1
           imagePullPolicy: IfNotPresent
           ports:
